@@ -248,13 +248,13 @@ $ make
 
 ## Using This Template
 
-### Contents
+### content
 
-All contents are in [contents](contents/). You have to sync all those filenames in that directory with `book-title.adoc`. 
+All content are in [content](content/). You have to sync all those filenames in that directory with `book__{{title}}.adoc`. 
 
 ### Images
 
-* All images reside in [images](images/). Of course you are free to arrange how to put the images inside, for example you may use `xx` directory where `xx` is *chapter*. For example, if you have image in chapter 01 - named `myImage.png`, then put `myImage.png` inside `ch01` directory inside `images`.
+* All images reside in [_asstes](_assets/). Of course you are free to arrange how to put the images inside, for example you may use `xx` directory where `xx` is *chapter*. For example, if you have image in chapter 01 - named `myImage.png`, then put `myImage.png` inside `ch01` directory inside `images`.
 * In Asciidoc document, use this source code:
 
 ```asciidoc
@@ -270,10 +270,10 @@ image::ch01/myImage.png[]
 ... lorem sum dolor lorem sum dolor lorem sum dolor <<#img-ch01-01>> ...
 ```
 
-You may also change the top directory name for *images* in `book-title.adoc` description:
+You may also change the top directory name for *images* in `book__{{title}}.adoc` description:
 
 ```
-:imagesdir: images
+:imagesdir: _assets
 ```
 
 ### Source Code
@@ -294,14 +294,14 @@ include::../{sourcedir}/ch01/ferris/src/main.rs[]
 Again, you may also change the top directory name for *source code* in `book-title.adoc` description:
 
 ```
-:sourcedir: src
+:sourcedir: examples
 ```
 
 **Note**: remove **linenums** in **[source,rust,linenums]** if you don't want to use line numbering in source code.
 
 ### Bibliography
 
-See [example of bibliography file](contents/additional-00-bibliography.adoc):
+See [example of bibliography file](content/additional-00-bibliography.adoc):
 
 ```asciidoc
 == References
@@ -329,11 +329,11 @@ In document where we want to cite the reference (see the mark on the References 
 
 Result in document:
 
-![Result of index in Index page](images/non-book-contents/bib-inside-document.png)
+![Result of index in Index page](_assets/non-book-content/bib-inside-document.png)
 
 Result in **References**:
 
-![Result in References](images/non-book-contents/bib-result-page.png)
+![Result in References](_assets/non-book-content/bib-result-page.png)
 
 ### Diagram
 
@@ -345,7 +345,7 @@ $ gem install --user-install asciidoctor-diagram
 
 Example of source code:
 
-[contents/01-02-title.adoc](contents/01-02-title.adoc)
+[content/01-02-title.adoc](content/01-02-title.adoc)
 
 ```bash
 === Rust Compilation Process
@@ -368,15 +368,15 @@ The process can be seen at <<#img-ch01-02-compile-process>>.
 The result will be generated on-the-fly (filename will be the same as defined in `target` + .png). The image will be generated and saved at the location which has been defined in `book-title.adoc`. In this case, the location is:
 
 ```asciidoc
-:imagesoutdir: images/cache
+:imagesoutdir: _assets/cache
 ```
 
 The result is:
 
-[images/cache/rust-compilation-process.png](images/cache/rust-compilation-process.png)
+[_assets/cache/rust-compilation-process.png](_assets/cache/rust-compilation-process.png)
 
 ```bash
-$ ls -la images/cache/
+$ ls -la _assets/cache/
 total 20
 drwxr-xr-x 2 bpdp bpdp 4096 Jun 16 13:03 ./
 drwxr-xr-x 5 bpdp bpdp 4096 Jun 16 12:58 ../
@@ -384,7 +384,7 @@ drwxr-xr-x 5 bpdp bpdp 4096 Jun 16 12:58 ../
 $
 ```
 
-![Result of Diagram with ditaa](images/non-book-contents/result-diagram.png)
+![Result of Diagram with ditaa](_assets/non-book-content/result-diagram.png)
 
 See also [the manual](https://docs.asciidoctor.org/diagram-extension/latest/)
 
@@ -414,7 +414,7 @@ This is just an example of first - first appendix.
 And this on is an example of second - first appendix.
 ```
 
-See also [03-02-appendix.adoc](contents/03-02-appendix.adoc)
+See also [03-02-appendix.adoc](content/03-02-appendix.adoc)
 
 ### Glossary
 
@@ -445,7 +445,7 @@ If you want to create index, make sure that your build destination file is PDF (
 
 To define index in any source Asciidoctor document:
 
-[See source file](contents/01-02-title.adoc)
+[See source file](content/01-02-title.adoc)
 
 ```asciidoc
 ...
@@ -474,11 +474,11 @@ To define where Index will be printed, put this inside `book-title.adoc``:
 
 The resulting document will be clean (no sign of index) but whenever reader click the page on the index result page, pointer will be directed to that page. The clean document:
 
-![Result of index in document](images/non-book-contents/index-result-in-document.png)
+![Result of index in document](_assets/non-book-content/index-result-in-document.png)
 
 The index result page:
 
-![Result of index in Index page](images/non-book-contents/index-result-in-index-page.png)
+![Result of index in Index page](_assets/non-book-content/index-result-in-index-page.png)
 
 ## Lists
 
@@ -506,7 +506,7 @@ list-of::listing[]
 ...
 ```
 
-`:sectnums!` is used to turn off section number (since it should not be a part of contents). `<<<` is used for page break. Also see [theme description](resources/themes/zimera-theme.yaml) to understand page numbering between front cover and contents of the book. Take a look at this snippet:
+`:sectnums!` is used to turn off section number (since it should not be a part of content). `<<<` is used for page break. Also see [theme description](resources/themes/zimera-theme.yaml) to understand page numbering between front cover and content of the book. Take a look at this snippet:
 
 ```yaml
 ...
@@ -537,4 +537,3 @@ If you want to change the layout (fonts, logo, etc):
 ## License
 
 This template has [Apache 2.0 License](https://www.apache.org/licenses/LICENSE-2.0), however you are free to choose any license for your book.
-
