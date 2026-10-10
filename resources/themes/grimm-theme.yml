@@ -1,0 +1,129 @@
+extends: base
+font:
+  catalog:
+    # Noto Serif supports Latin, Latin-1 Supplement, Latin Extended-A, Greek, Cyrillic, Vietnamese & an assortment of symbols
+    Noto Serif:
+      normal: GEM_FONTS_DIR/notoserif-regular-subset.ttf
+      bold: GEM_FONTS_DIR/notoserif-bold-subset.ttf
+      italic: GEM_FONTS_DIR/notoserif-italic-subset.ttf
+      bold_italic: GEM_FONTS_DIR/notoserif-bold_italic-subset.ttf
+    # M+ 1mn supports ASCII and the circled numbers used for conums
+    M+ 1mn:
+      normal: GEM_FONTS_DIR/mplus1mn-regular-subset.ttf
+      bold: GEM_FONTS_DIR/mplus1mn-bold-subset.ttf
+      italic: GEM_FONTS_DIR/mplus1mn-italic-subset.ttf
+      bold_italic: GEM_FONTS_DIR/mplus1mn-bold_italic-subset.ttf
+page:
+  layout: portrait
+  margin: [20mm, 25mm, 20mm, 25mm]
+  size: A4
+  numbering:
+    start-at: 5   # TODO: why 5?
+base:
+  text_align: left
+  font-color: 333333  # TODO: update font-color
+  #font-family: Times-Roman
+  font-family: Noto Serif
+  font-size: 12
+  line-height-length: 17
+  line-height: $base-line-height-length / $base-font-size
+  border_radius: 4
+  border_color: EEEEEE  # TODO: update border-color
+  border_width: 0.5
+vertical-spacing: $base-line-height-length
+codespan:
+  font_color: B12146  # TODO: update codespan:font-color
+  font_family: M+ 1mn
+code:                 # TODO: update code block setup
+  font_color: $base_font_color
+  font_family: $literal_font_family
+  font_size: ceil($base_font_size)
+  padding: $code_font_size
+  line_height: 1
+  # line_gap is an experimental property to control how a background color is applied to an inline block element
+  line_gap: 3.8
+  background_color: F5F5F5
+  border_color:
+  border_radius: $base_border_radius
+  border_width: 0.75
+conum:                 # TODO: update conup block setup
+  font_family: $literal_font_family
+  font_color: $literal_font_color
+  font_size: $base_font_size
+  line_height: 4 / 3
+  glyphs: circled
+heading:                  # TODO: update conup block setup
+  font-color: #262626
+  font-size: 17
+  font-style: bold
+  line-height: 1.2
+  margin-bottom: $vertical-spacing
+link:
+  font-color: #002FA7
+list:
+  indent: $base-font-size * 1.5
+footer:
+  height: $base-line-height-length * 2.5
+  line-height: 1
+  recto:
+    right:
+      content: '{page-number}'
+  verso:
+    left:
+      content: $footer-recto-right-content
+admonition:
+  column-rule-style: solid
+  column-rule-color: #aa0000
+  column-rule-width: 1
+  admonition:
+    note:
+      background-color: "#F0F5FC"
+      border-color: "#8AAED8"
+      border-width: 0.5
+      padding: [0, 10, 10, 10]
+
+    tip:
+      background-color: "#EFF8F1"
+      border-color: "#82B994"
+      border-width: 0.5
+      padding: [0, 10, 10, 10]
+
+    warning:
+      background-color: "#FFF6E8"
+      border-color: "#E8B66A"
+      border-width: 0.5
+      padding: [0, 10, 10, 10]
+title-page:
+  align: right
+  font-size: 14
+  font-style: bold
+  logo:
+    image: image:{docdir}/_assets/book-content/logo-grimm-club.png[width=200]
+    top: 5%
+caption:
+  align: center
+  font_size: $base_font_size * 0.95
+  font_style: italic
+admonition:
+  # banner style (admonition_v1.rb): border-color is the banner color
+  banner-height: 16
+  banner-radius: 6
+  banner-icon-size: 18
+  banner-font-color: "#FFFFFF"
+  note:
+    background-color: "#F0F5FC"
+    border-color: "#8AAED8"
+    border-width: 0.5
+    padding: [0, 10, 10, 10]
+
+  tip:
+    background-color: "#EFF8F1"
+    border-color: "#82B994"
+    border-width: 0.5
+    padding: [0, 10, 10, 10]
+
+  warning:
+    background-color: "#FFF6E8"
+    border-color: "#E8B66A"
+    border-width: 0.5
+    padding: [0, 10, 10, 10]
