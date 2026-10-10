@@ -254,7 +254,7 @@ All content are in [content](content/). You have to sync all those filenames in 
 
 ### Images
 
-* All images reside in [_asstes](_assets/). Of course you are free to arrange how to put the images inside, for example you may use `xx` directory where `xx` is *chapter*. For example, if you have image in chapter 01 - named `myImage.png`, then put `myImage.png` inside `ch01` directory inside `images`.
+* All images reside in [_assets](_assets/). Of course you are free to arrange how to put the images inside, for example you may use `xx` directory where `xx` is *chapter*. For example, if you have image in chapter 01 - named `myImage.png`, then put `myImage.png` inside `ch01` directory inside `images`.
 * In Asciidoc document, use this source code:
 
 ```asciidoc
@@ -329,11 +329,11 @@ In document where we want to cite the reference (see the mark on the References 
 
 Result in document:
 
-![Result of index in Index page](_assets/non-book-content/bib-inside-document.png)
+![Result of index in Index page](_assets/non-book-contents/bib-inside-document.png)
 
 Result in **References**:
 
-![Result in References](_assets/non-book-content/bib-result-page.png)
+![Result in References](_assets/non-book-contents/bib-result-page.png)
 
 ### Diagram
 
@@ -384,7 +384,7 @@ drwxr-xr-x 5 bpdp bpdp 4096 Jun 16 12:58 ../
 $
 ```
 
-![Result of Diagram with ditaa](_assets/non-book-content/result-diagram.png)
+![Result of Diagram with ditaa](_assets/non-book-contents/result-diagram.png)
 
 See also [the manual](https://docs.asciidoctor.org/diagram-extension/latest/)
 
@@ -474,11 +474,11 @@ To define where Index will be printed, put this inside `book-title.adoc``:
 
 The resulting document will be clean (no sign of index) but whenever reader click the page on the index result page, pointer will be directed to that page. The clean document:
 
-![Result of index in document](_assets/non-book-content/index-result-in-document.png)
+![Result of index in document](_assets/non-book-contents/index-result-in-document.png)
 
 The index result page:
 
-![Result of index in Index page](_assets/non-book-content/index-result-in-index-page.png)
+![Result of index in Index page](_assets/non-book-contents/index-result-in-index-page.png)
 
 ## Lists
 

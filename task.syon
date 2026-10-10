@@ -1,0 +1,27 @@
+# Asciidoc book template
+version: 3
+flags:
+    silent: false
+    interactive: false
+
+summary: |
+  Vorlage für Asciidoc-Bücher (Theme `grimm`).
+
+# -----------------------------------------------------------------------------
+vars:
+  TARGET_PATH:      ./target/
+  THEMES_PATH:      ./resources/themes
+  THEME:            grimm
+  THEME_ADOC:       ./theme.adoc
+  THEME_PATH:       ./target/grimm_theme.pdf
+# -----------------------------------------------------------------------------
+tasks:
+  build-theme:
+    summary: |
+        Erzeugen der Theme-Beschreibung (Grimm-Theme) als PDF {{THEME_PATH}}
+    cmds:
+      - asciidoctor-pdf -D {{TARGET_PATH}}
+        -a pdf-themesdir={{ THEMES_PATH }}
+        -a pdf-theme={{ THEME }}
+        -o grimm_theme.pdf
+        {{ THEME_ADOC }}

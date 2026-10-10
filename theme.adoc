@@ -1,0 +1,278 @@
+= Grimm theme reference
+:toc:
+
+`grimm-theme.yml` (in `_depends_on/asciidoc__book_template/resources/themes`) extends
+Asciidoctor PDF's `base` theme. Every key not set there comes from upstream; see the
+https://docs.asciidoctor.org/pdf-converter/latest/theme/[theming guide] for the full list.
+Keys use `-` or `_` interchangeably (`font-color` = `font_color`).
+
+== Set by the Grimm theme
+
+[cols="1,2,3"]
+|===
+| Key | Value | Effect
+
+| `page`
+| `size: A4`, `layout: portrait`, `margin: [20mm, 25mm, 20mm, 25mm]`
+| Page format. The right margin is where the banner runs to and the admonition icon sits; it must be wider than the icon block (about 27pt).
+
+| `page.numbering.start-at`
+| `5`
+| First page number after the front matter. Adjust after a build.
+
+| `font.catalog`, `base.font-family`
+| Noto Serif, M+ 1mn
+| Body and code fonts.
+
+| `base`
+| `font-size: 12`, `font-color: 333333`, `line-height-length: 17`
+| Body text. `vertical-spacing` is derived from the line height.
+
+| `heading`
+| `font-size: 17`, bold, `font-color: 262626`
+| All headings, including chapter titles (the converters draw the title uppercase).
+
+| `link.font-color`
+| `2F6A9A`
+| Links, also the entries of the chapter section list.
+
+| `codespan`, `code`
+| `font-color: B12146`; `background-color: F5F5F5`
+| Inline code and code blocks.
+
+| `list.indent`
+| `1.5 * font size`
+| List indentation.
+
+| `footer`
+| page number on the outer side
+| Running footer.
+
+| `caption`
+| centered, italic
+| Figure and table captions.
+|===
+
+== Palette
+
+The `palette:` section holds the core colors. Everything else in `grimm-theme.yml` refers to
+them (`$palette_primary_color`), and the converters read the theme, so one change recolors the book.
+
+[cols="2,1,4"]
+|===
+| Key | Default | Used for
+
+| `palette.primary-color` | `E64C3D` | Banners, table heading and frame, part and title pages.
+| `palette.primary-dark-color` | `C13A2C` | Details box on the title page.
+| `palette.primary-tint-color` | `FDF0EE` | Banner content areas, table and list zebra.
+| `palette.primary-line-color` | `F2C4BE` | Fine rules on tinted areas.
+| `palette.secondary-color` | `478CBF` | Notes (Godot blue).
+| `palette.secondary-dark-color` | `2F6A9A` | Links.
+| `palette.secondary-tint-color` | `EAF2F9` | Note background.
+| `palette.accent-color` / `accent-tint-color` | `E8B66A` / `FFF6E8` | Warnings.
+| `palette.success-color` / `success-tint-color` | `82B994` / `EFF8F1` | Tips.
+| `palette.text-color`, `heading-color` | `333333`, `262626` | Body text, headings.
+| `palette.dark-color`, `surface-color` | `4A4A4A`, `F5F5F5` | Code banner, code background.
+| `palette.rule-color` | `DDDDDD` | Neutral rules.
+| `palette.light-color` | `FFFFFF` | Text on banners.
+| `palette.transparent-color` | `transparent` | No fill.
+|===
+
+== Read by the custom converters
+
+[cols="1,2,3"]
+|===
+| Key | Default | Read by / effect
+
+| `banner.height`, `banner.radius`
+| `16`, `6`
+| All banners (`banner_v1.rb`): height of the strip; corner radius, banner top left and content bottom left.
+
+| `banner.color`, `font-color`, `background-color`, `line-color`, `padding`
+| primary, light, primary tint, primary, `10`
+| Strip, text on the strip, content area, rules inside, space around the content.
+
+| `<element>.banner-<key>`
+| `banner.<key>`
+| Overrides any `banner:` value for one element: `admonition`, `code`, `chapter-toc`, `toc`, `list-of`, `title-page`.
+
+| `list.zebra-color`, `zebra-nested-color`, `zebra-radius`
+| primary tint, light, `3`
+| `list_zebra_v1.rb`: stripe on every second item; items inside a stripe that are not striped.
+
+| `table.frame-color`, `frame-width`, `frame-radius`, `frame-corner-color`
+| primary, `1`, `6`, light
+| `table_style_v1.rb`: rounded outer frame. Heading and zebra: `table.head.*`, `table.body.stripe-background-color`.
+
+| `title-page.background-color`, `font-color`, `logo-size`, `logo-background-color`
+| primary, light, `110`, light
+| `title_page_with_details_v1.rb`; the details box uses `title-page.banner-*`.
+
+| `part-page.background-color`, `font-color`, `intro-padding`, `intro-radius`
+| primary, light, `14`, `8`
+| `part_title_with_intro_v1.rb`.
+
+| `thematic-break.border-color`
+| primary
+| `thematic_break_v1.rb`.
+
+| `code.banner-*`
+| dark, light
+| `code_block_v1.rb`: banner of code and listing blocks; `code.background-color` is the area.
+
+| `admonition.banner-icon-size`
+| `18`
+| Icon in the right margin. Needs `:icons: font`.
+
+| `admonition.banner-title-gap`
+| two em spaces
+| Space between the label and the block title.
+
+| `admonition.<type>.border-color`
+| per type
+| *Banner color* and icon block color (`note`, `tip`, `warning`; `caution` and `important` are not defined yet and fall back to the base border color).
+
+| `admonition.<type>.background-color`
+| per type
+| Content area color.
+
+| `admonition.<type>.padding`
+| `[0, 10, 10, 10]`
+| Space around the content.
+
+| `admonition-label.*`, `admonition-label-<type>.*`
+| upstream
+| Font of the banner label and title.
+
+| `admonition-icon-<type>.name`
+| upstream
+| Icon, for example `fas-lightbulb`.
+
+| `block.margin-bottom`, `thematic-break.margin-*`
+| upstream
+| Spacing below admonitions, the chapter section list, and around thematic breaks.
+|===
+
+Not read: `admonition.border-width` and `admonition.column-rule-*` (the box is replaced
+by the banner).
+
+== Document attributes
+
+[cols="1,1,3"]
+|===
+| Attribute | Default | Effect
+
+| `chapter-toc` | not set | Lists the sections on chapter title pages.
+| `chapter-toclevels` | `2` | Depth of that list (chapter = level 1).
+| `chapter-toc-title` | `Inhalt` | Banner title of the section list.
+| `details-title` | `Details` | Banner title of the title page box.
+| `icons` | `font` (set in the book header) | Required for the admonition icon.
+|===
+
+Chapter markers: `[%compact]` (no separate title page) and `[%notoc]` (no section list).
+Appendices are always compact.
+
+== Colors
+
+Swatches show the color; every row is set in `grimm-theme.yml`, see the palette above.
+
+[cols="2,3,5,2,2"]
+|===
+| Use | Element | Key | Color | Hex
+
+| Text
+| Body text
+| `base.font-color`
+| [.c-333333]#&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#
+| `333333`
+
+| Text
+| Headings
+| `heading.font-color`
+| [.c-262626]#&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#
+| `262626`
+
+| Text
+| Links
+| `link.font-color`
+| [.c-2f6a9a]#&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#
+| `2F6A9A`
+
+| Text
+| Inline code
+| `codespan.font-color`
+| [.c-b12146]#&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#
+| `B12146`
+
+| Surface
+| Code background
+| `code.background-color`
+| [.c-f5f5f5]#&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#
+| `F5F5F5`
+
+| Surface
+| Borders
+| `base.border-color`
+| [.c-eeeeee]#&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#
+| `EEEEEE`
+
+| Note
+| Banner / icon
+| `admonition.note.border-color`
+| [.c-478cbf]#&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#
+| `478CBF`
+
+| Note
+| Content
+| `admonition.note.background-color`
+| [.c-eaf2f9]#&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#
+| `EAF2F9`
+
+| Tip
+| Banner / icon
+| `admonition.tip.border-color`
+| [.c-82b994]#&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#
+| `82B994`
+
+| Tip
+| Content
+| `admonition.tip.background-color`
+| [.c-eff8f1]#&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#
+| `EFF8F1`
+
+| Warning
+| Banner / icon
+| `admonition.warning.border-color`
+| [.c-e8b66a]#&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#
+| `E8B66A`
+
+| Warning
+| Content
+| `admonition.warning.background-color`
+| [.c-fff6e8]#&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#
+| `FFF6E8`
+
+| Title page
+| Page, banner text
+| `title-page.background-color`
+| [.c-e64c3d]#&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#
+| `E64C3D`
+
+| Title page
+| Details background
+| `title-page.banner-background-color`
+| [.c-c13a2c]#&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#
+| `C13A2C`
+
+| Chapter list
+| Banner, rules
+| `banner.color`
+| [.c-e64c3d]#&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#
+| `E64C3D`
+
+| Chapter list
+| Content
+| `banner.background-color`
+| [.c-fdf0ee]#&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#
+| `FDF0EE`
+|===

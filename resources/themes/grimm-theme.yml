@@ -1,4 +1,25 @@
 extends: base
+# core colors: every other color of the theme and of the extensions refers to these
+# (`$palette_<name>_color`). Change them here to recolor the whole book.
+palette:
+  primary-color: E64C3D         # Godot project orange: banners, headings, frames
+  primary-dark-color: C13A2C    # deeper primary: boxes on a primary background
+  primary-tint-color: FDF0EE    # light primary: content areas, zebra
+  primary-line-color: F2C4BE    # fine rules on tinted areas
+  secondary-color: 478CBF       # Godot blue: notes, links, second accent
+  secondary-dark-color: 2F6A9A  # secondary readable as text (links)
+  secondary-tint-color: EAF2F9
+  accent-color: E8B66A          # gold: warnings, highlights
+  accent-tint-color: FFF6E8
+  success-color: 82B994         # green: tips
+  success-tint-color: EFF8F1
+  text-color: 333333
+  heading-color: 262626
+  dark-color: 4A4A4A            # neutral banners (code)
+  surface-color: F5F5F5         # neutral areas (code background)
+  rule-color: DDDDDD
+  light-color: FFFFFF           # text on banners, page white
+  transparent-color: transparent
 font:
   catalog:
     # Noto Serif supports Latin, Latin-1 Supplement, Latin Extended-A, Greek, Cyrillic, Vietnamese & an assortment of symbols
@@ -21,7 +42,7 @@ page:
     start-at: 5   # TODO: why 5?
 base:
   text_align: left
-  font-color: 333333  # TODO: update font-color
+  font-color: $palette_text_color
   #font-family: Times-Roman
   font-family: Noto Serif
   font-size: 12
@@ -42,10 +63,14 @@ code:                 # TODO: update code block setup
   line_height: 1
   # line_gap is an experimental property to control how a background color is applied to an inline block element
   line_gap: 3.8
-  background_color: F5F5F5
+  background_color: $palette_surface_color
   border_color:
   border_radius: $base_border_radius
   border_width: 0.75
+  # banner above the block (code_block_v1.rb)
+  banner-color: $palette_dark_color
+  banner-font-color: $palette_light_color
+  banner-title-separator: "&#8195;&#8195;"
 conum:                 # TODO: update conup block setup
   font_family: $literal_font_family
   font_color: $literal_font_color
@@ -53,15 +78,19 @@ conum:                 # TODO: update conup block setup
   line_height: 4 / 3
   glyphs: circled
 heading:                  # TODO: update conup block setup
-  font-color: #262626
+  font-color: $palette_heading_color
   font-size: 17
   font-style: bold
   line-height: 1.2
   margin-bottom: $vertical-spacing
 link:
-  font-color: #002FA7
+  font-color: $palette_secondary_dark_color
 list:
   indent: $base-font-size * 1.5
+  # zebra on bulleted and numbered lists (list_zebra_v1.rb)
+  zebra-color: $palette_primary_tint_color
+  zebra-nested-color: $palette_light_color   # items in a zebra item that are not striped
+  zebra-radius: 3
 footer:
   height: $base-line-height-length * 2.5
   line-height: 1
@@ -71,59 +100,135 @@ footer:
   verso:
     left:
       content: $footer-recto-right-content
-admonition:
-  column-rule-style: solid
-  column-rule-color: #aa0000
-  column-rule-width: 1
-  admonition:
-    note:
-      background-color: "#F0F5FC"
-      border-color: "#8AAED8"
-      border-width: 0.5
-      padding: [0, 10, 10, 10]
-
-    tip:
-      background-color: "#EFF8F1"
-      border-color: "#82B994"
-      border-width: 0.5
-      padding: [0, 10, 10, 10]
-
-    warning:
-      background-color: "#FFF6E8"
-      border-color: "#E8B66A"
-      border-width: 0.5
-      padding: [0, 10, 10, 10]
 title-page:
   align: right
   font-size: 14
   font-style: bold
+  background-color: $palette_primary_color
+  font-color: $palette_light_color
+  # details box (title_page_with_details_v1.rb): white banner, dark primary area
+  banner-color: $palette_light_color
+  banner-font-color: $palette_primary_color
+  banner-background-color: $palette_primary_dark_color
+  banner-padding: 14
+  logo-size: 110
+  logo-background-color: $palette_light_color
   logo:
     image: image:{docdir}/_assets/book-content/logo-grimm-club.png[width=200]
     top: 5%
+table:
+  # colorful heading, light zebra on the even rows, rounded frame (table_style_v1.rb)
+  background-color: $palette_light_color
+  border-width: 0
+  grid-width: 0
+  cell-padding: 4
+  head:
+    background-color: $palette_primary_color
+    font-color: $palette_light_color
+    font-style: bold
+    border-bottom-width: 0
+  body:
+    stripe-background-color: $palette_primary_tint_color
+  # rounded outer frame (table_style_v1.rb)
+  frame-color: $palette_primary_color
+  frame-corner-color: $palette_light_color   # covers the square cell corners
+  frame-width: 1
+  frame-radius: 6
+toc:
+  # same look as the chapter titles (narrow_toc_v1.rb)
+  banner-padding: 8
+  title:
+    text-align: left
+    text-transform: uppercase
+    font-size: 17
+    font-style: bold
 caption:
   align: center
   font_size: $base_font_size * 0.95
   font_style: italic
+banner:
+  # shared by every banner box (banner_v1.rb); each element can override a value with
+  # `<element>: banner-<key>` (e.g. `code: banner-color`)
+  height: 16
+  radius: 6
+  color: $palette_primary_color
+  font-color: $palette_light_color
+  background-color: $palette_primary_tint_color
+  line-color: $palette_primary_color
+  padding: 10
+chapter-toc:
+  banner-padding: 10
+list-of:
+  banner-padding: 8
+  banner-line-color: $palette_primary_line_color
+part-page:
+  # part title pages and the intro box (part_title_with_intro_v1.rb)
+  background-color: $palette_primary_color
+  font-color: $palette_light_color
+  intro-padding: 14
+  intro-radius: 8
+thematic-break:
+  border-color: $palette_primary_color
 admonition:
   # banner style (admonition_v1.rb): border-color is the banner color
-  banner-height: 16
-  banner-radius: 6
   banner-icon-size: 18
-  banner-font-color: "#FFFFFF"
   note:
-    background-color: "#F0F5FC"
-    border-color: "#8AAED8"
-    border-width: 0.5
+    background-color: $palette_secondary_tint_color
+    border-color: $palette_secondary_color
     padding: [0, 10, 10, 10]
 
   tip:
-    background-color: "#EFF8F1"
-    border-color: "#82B994"
-    border-width: 0.5
+    background-color: $palette_success_tint_color
+    border-color: $palette_success_color
     padding: [0, 10, 10, 10]
 
   warning:
-    background-color: "#FFF6E8"
-    border-color: "#E8B66A"
-    border-width: 0.5
+    background-color: $palette_accent_tint_color
+    border-color: $palette_accent_color
     padding: [0, 10, 10, 10]
+# swatches in theme.adoc
+role:
+  c-002fa7:
+    background-color: 002FA7
+  c-262626:
+    background-color: 262626
+  c-333333:
+    background-color: 333333
+  c-82b994:
+    background-color: 82B994
+  c-8aaed8:
+    background-color: 8AAED8
+  c-b12146:
+    background-color: B12146
+  c-c13a2c:
+    background-color: C13A2C
+  c-e64c3d:
+    background-color: E64C3D
+  c-e8b66a:
+    background-color: E8B66A
+  c-eeeeee:
+    background-color: EEEEEE
+  c-eff8f1:
+    background-color: EFF8F1
+  c-f0f5fc:
+    background-color: F0F5FC
+  c-f5f5f5:
+    background-color: F5F5F5
+  c-fdf0ee:
+    background-color: FDF0EE
+  c-fff6e8:
+    background-color: FFF6E8
+  c-2f6a9a:
+    background-color: 2F6A9A
+  c-478cbf:
+    background-color: 478CBF
+  c-4a4a4a:
+    background-color: 4A4A4A
+  c-dddddd:
+    background-color: DDDDDD
+  c-eaf2f9:
+    background-color: EAF2F9
+  c-f2c4be:
+    background-color: F2C4BE
+  c-ffffff:
+    background-color: FFFFFF
