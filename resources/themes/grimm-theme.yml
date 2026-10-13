@@ -16,7 +16,7 @@ palette:
   text-color: 333333
   heading-color: 044389
   dark-color: BF4E30            # neutral banners (code)
-  surface-color: C2EFB3         # neutral areas (code background)
+  surface-color: FFFFFF         # neutral areas (code background)
   rule-color: DDDDDD
   light-color: FFFFFF           # text on banners, page white
   transparent-color: transparent
@@ -106,11 +106,13 @@ title-page:
   font-style: bold
   background-color: $palette_primary_color
   font-color: $palette_light_color
-  # details box (title_page_with_details_v1.rb): white banner, dark primary area
-  banner-color: $palette_light_color
+  # details box (title_page_with_details_v1.rb): light blue banner, white area
+  banner-color: $palette_secondary_color
   banner-font-color: $palette_primary_color
-  banner-background-color: $palette_primary_dark_color
-  banner-padding: 1
+  banner-background-color: $palette_light_color
+  banner-line-color: $palette_secondary_color
+  banner-padding: 10
+  banner-height: 36
   logo-size: 200
   logo-background-color: $palette_light_color
   logo:
@@ -160,7 +162,7 @@ chapter-toc:
   banner-padding: 10
 list-of:
   banner-padding: 8
-  banner-line-color: $palette_primary_line_color
+  banner-line-color: $palette_light_color
 part-page:
   # part title pages and the intro box (part_title_with_intro_v1.rb)
   background-color: $palette_primary_color
