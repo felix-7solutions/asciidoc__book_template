@@ -345,14 +345,14 @@ $ gem install --user-install asciidoctor-diagram
 
 Example of source code:
 
-[content/01-02-title.adoc](content/01-02-title.adoc)
+[content/01_02-title.adoc](content/01_02-title.adoc)
 
 ```bash
 === Rust Compilation Process
 
-The process can be seen at <<#img-ch01-02-compile-process>>.
+The process can be seen at <<#img-ch01_02-compile-process>>.
 
-[#img-ch01-02-compile-process]
+[#img-ch01_02-compile-process]
 .Rust Compilation Process
 [ditaa, target="rust-compilation-process"]
 ----
@@ -445,7 +445,7 @@ If you want to create index, make sure that your build destination file is PDF (
 
 To define index in any source Asciidoctor document:
 
-[See source file](content/01-02-title.adoc)
+[See source file](content/01_02-title.adoc)
 
 ```asciidoc
 ...
@@ -459,7 +459,7 @@ For any other source which doesn't relate to source code in programming language
 ...
 ...
 ...
-((Rust compilation process)) can be seen at <<#img-ch01-02-compile-process>>.
+((Rust compilation process)) can be seen at <<#img-ch01_02-compile-process>>.
 ...
 ...
 ...

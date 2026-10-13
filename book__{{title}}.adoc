@@ -1,6 +1,6 @@
 = Book Title
 Dr. Bambang Purnomosidi D. P. <bambangpdp@gmail.com>
-v0.0.1-rev-{localdatetime}
+v2026.0.1__{localdate}
 :doctype: book
 :toc:
 :toc-title: Table of Contents
@@ -59,7 +59,7 @@ Describe part I of the book briefly here.
 
 include::{includedir}/01-01-title.adoc[]
 
-include::{includedir}/01-02-title.adoc[]
+include::{includedir}/01_02-title.adoc[]
 
 = Part II: Title of Part II
 

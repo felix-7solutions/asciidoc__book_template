@@ -2,21 +2,21 @@ extends: base
 # core colors: every other color of the theme and of the extensions refers to these
 # (`$palette_<name>_color`). Change them here to recolor the whole book.
 palette:
-  primary-color: E64C3D         # Godot project orange: banners, headings, frames
-  primary-dark-color: C13A2C    # deeper primary: boxes on a primary background
-  primary-tint-color: FDF0EE    # light primary: content areas, zebra
+  primary-color: 044389         # dark blue: banners, headings, frames
+  primary-dark-color: BF4E30    # deeper primary: boxes on a primary background
+  primary-tint-color: F1DEDE    # light primary: content areas, zebra
   primary-line-color: F2C4BE    # fine rules on tinted areas
-  secondary-color: 478CBF       # Godot blue: notes, links, second accent
-  secondary-dark-color: 2F6A9A  # secondary readable as text (links)
-  secondary-tint-color: EAF2F9
-  accent-color: E8B66A          # gold: warnings, highlights
-  accent-tint-color: FFF6E8
-  success-color: 82B994         # green: tips
-  success-tint-color: EFF8F1
+  secondary-color: BCD2EE       # light blue: notes, links, second accent
+  secondary-dark-color: 044389  # secondary readable as text (links)
+  secondary-tint-color: C2EFB3
+  accent-color: BF4E30          # red: warnings, highlights
+  accent-tint-color: F1DEDE
+  success-color: 044389         # green: tips
+  success-tint-color: F1DEDE
   text-color: 333333
-  heading-color: 262626
-  dark-color: 4A4A4A            # neutral banners (code)
-  surface-color: F5F5F5         # neutral areas (code background)
+  heading-color: 044389
+  dark-color: BF4E30            # neutral banners (code)
+  surface-color: C2EFB3         # neutral areas (code background)
   rule-color: DDDDDD
   light-color: FFFFFF           # text on banners, page white
   transparent-color: transparent
@@ -110,11 +110,11 @@ title-page:
   banner-color: $palette_light_color
   banner-font-color: $palette_primary_color
   banner-background-color: $palette_primary_dark_color
-  banner-padding: 14
-  logo-size: 110
+  banner-padding: 1
+  logo-size: 200
   logo-background-color: $palette_light_color
   logo:
-    image: image:{docdir}/_assets/book-content/logo-grimm-club.png[width=200]
+    image: image:{docdir}/_assets/book-content/logo.svg[width=400]
     top: 5%
 table:
   # colorful heading, light zebra on the even rows, rounded frame (table_style_v1.rb)
